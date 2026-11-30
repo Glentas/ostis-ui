@@ -536,7 +536,7 @@ std::string HTMLTranslator::GenerateHTMLComponent(
     std::unordered_map<std::string, UIComponent> const & uiComponentByID,
     std::unordered_map<std::string, std::string> & actionIDbyTriggerID)
 {
-  std::string placeholder, text, actionID;
+  std::string placeholder, text, actionID = "";
   auto const & children_it = interfaceAbstractTree.find(componentID);
   if (children_it != interfaceAbstractTree.cend())
   {
@@ -559,9 +559,10 @@ std::string HTMLTranslator::GenerateHTMLComponent(
   auto componentTemplate = HTMLTagMapper::HTMLTemplateByUIComponentType.at(component.Type);
   auto params =
       GenerateParams(uiComponentByID.at(parentID), uiComponentByID.at(rootID), component.Params, text, actionID);
-  if (uiComponentByID.at(componentID).Type == UIComponentType::Button
-      || uiComponentByID.at(componentID).Type == UIComponentType::Select
-      || uiComponentByID.at(componentID).Type == UIComponentType::MenuItem)
+  if ((uiComponentByID.at(componentID).Type == UIComponentType::Button
+       || uiComponentByID.at(componentID).Type == UIComponentType::Select
+       || uiComponentByID.at(componentID).Type == UIComponentType::MenuItem)
+      && !actionID.empty())
   {
     actionIDbyTriggerID.try_emplace(componentID, actionID);
   }

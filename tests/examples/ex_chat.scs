@@ -2454,7 +2454,7 @@ ex_chat_cmp_18_tooltip
 
 ex_chat_cmp_18_action_id
 <- concept_ui_action_id;
-=> nrel_ui_value: [];
+=> nrel_ui_value: [action_change_color_by_id];
 -> ex_chat_cmp_18;;
 
 ex_chat_cmp_18_background_color
@@ -2569,3 +2569,4 @@ ex_chat_cmp_12 => nrel_ui_contains: ex_chat_cmp_15;;
 ex_chat_cmp_1 => nrel_ui_contains: ex_chat_cmp_16;;
 ex_chat_cmp_16 => nrel_ui_contains: ex_chat_cmp_17;;
 ex_chat_cmp_16 => nrel_ui_contains: ex_chat_cmp_18;;
+ex_chat_cmp_18 => nrel_ui_input_target: ex_chat_cmp_17;;
