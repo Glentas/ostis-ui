@@ -1,0 +1,2 @@
+add_subdirectory(translators)
+add_subdirectory(agents)

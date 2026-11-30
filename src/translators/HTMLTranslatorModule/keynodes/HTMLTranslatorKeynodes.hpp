@@ -15,9 +15,6 @@ class HTMLTranslatorKeynodes : public ScKeynodes
 {
 public:
   static inline ScKeynode const action_translate_sc_to_html{"action_translate_sc_to_html", ScType::ConstNodeClass};
-  static inline ScKeynode const concept_current_ostis_ui_model{
-      "concept_current_ostis_ui_model",
-      ScType::ConstNodeClass};
 
   // relations
   static inline ScKeynode const nrel_inclusion{"nrel_inclusion", ScType::ConstNodeNonRole};

@@ -44,7 +44,7 @@ ScAddr HTMLTranslator::TranslateSCToHTML(ScAgentContext & context, ScAddr const 
   }
 
   auto answerHTMLLink = context.GenerateLink();
-
+  ScAddr a;
   try
   {
     auto uiComponents = GetUIComponents(context, interfaceNode);
@@ -578,6 +578,7 @@ std::string HTMLTranslator::BuildHTML(
   std::unordered_set<std::string> rootComponents;
   std::unordered_map<std::string, UIComponent> uiComponentByID;
   std::unordered_map<std::string, std::string> actionIDbyTriggerID;
+  std::string listener = HTMLTagMapper::AddListenerScript(uiComponents);
   auto fakeRoot = GenerateFakeRootComponent(uiComponents);
   uiComponentByID.emplace(fakeRoot.ID, fakeRoot);
   auto const & containLinks_it = uiLinks.find(UILinkType::Contains);
@@ -627,12 +628,11 @@ std::string HTMLTranslator::BuildHTML(
         rootComponent, fakeRoot.ID, fakeRoot.ID, interfaceAbstractTree, uiComponentByID, actionIDbyTriggerID);
   }
 
-  if (inputLinks_it != uiLinks.cend() && outputLinks_it != uiLinks.cend())
+  for (auto const & [triggerID, actionID] : actionIDbyTriggerID)
   {
-    for (auto const & [triggerID, actionID] : actionIDbyTriggerID)
-    {
-      std::string inputID;
-      std::unordered_set<std::string> outputIDs;
+    std::string inputID = "";
+    std::unordered_set<std::string> outputIDs;
+    if (inputLinks_it != uiLinks.cend())
       for (auto const & in : inputLinks_it->second)
       {
         if (in.Source == triggerID)
@@ -641,6 +641,7 @@ std::string HTMLTranslator::BuildHTML(
           break;
         }
       }
+    if (outputLinks_it != uiLinks.cend())
       for (auto const & out : outputLinks_it->second)
       {
         if (out.Source == triggerID)
@@ -648,12 +649,19 @@ std::string HTMLTranslator::BuildHTML(
           outputIDs.insert(out.Target);
         }
       }
+    if (!outputIDs.empty())
+    {
       for (auto const & outputID : outputIDs)
       {
         result += "\n" + HTMLTagMapper::AddAgentScript(triggerID, actionID, inputID, outputID);
       }
     }
+    else
+    {
+      result += "\n" + HTMLTagMapper::AddAgentScript(triggerID, actionID, inputID);
+    }
   }
+  result += listener;
 
   return HTMLTagMapper::GetFullHTML(result);
 }

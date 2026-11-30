@@ -68,11 +68,6 @@ ex_trigger_cmp_6_tooltip
 => nrel_ui_value: [];
 -> ex_trigger_cmp_6;;
 
-ex_trigger_cmp_6_action_id
-<- concept_ui_action_id;
-=> nrel_ui_value: [];
--> ex_trigger_cmp_6;;
-
 ex_trigger_cmp_6_background_color
 <- concept_ui_background_color;
 => nrel_ui_value: [#eeeeff];
@@ -175,7 +170,7 @@ ex_trigger_cmp_8_width
 
 ex_trigger_cmp_8_height
 <- concept_ui_height;
-=> nrel_ui_value: [138];
+=> nrel_ui_value: [30];
 -> ex_trigger_cmp_8;;
 
 ex_trigger_cmp_8_order
@@ -205,11 +200,6 @@ ex_trigger_cmp_8_text_value
 
 ex_trigger_cmp_8_tooltip
 <- concept_ui_tooltip;
-=> nrel_ui_value: [];
--> ex_trigger_cmp_8;;
-
-ex_trigger_cmp_8_action_id
-<- concept_ui_action_id;
 => nrel_ui_value: [];
 -> ex_trigger_cmp_8;;
 
@@ -315,7 +305,7 @@ ex_trigger_cmp_10_width
 
 ex_trigger_cmp_10_height
 <- concept_ui_height;
-=> nrel_ui_value: [137];
+=> nrel_ui_value: [31];
 -> ex_trigger_cmp_10;;
 
 ex_trigger_cmp_10_order
@@ -345,11 +335,6 @@ ex_trigger_cmp_10_text_value
 
 ex_trigger_cmp_10_tooltip
 <- concept_ui_tooltip;
-=> nrel_ui_value: [];
--> ex_trigger_cmp_10;;
-
-ex_trigger_cmp_10_action_id
-<- concept_ui_action_id;
 => nrel_ui_value: [];
 -> ex_trigger_cmp_10;;
 
@@ -440,22 +425,22 @@ ex_trigger_cmp_16_name
 
 ex_trigger_cmp_16_x
 <- concept_ui_x;
-=> nrel_ui_value: [221];
+=> nrel_ui_value: [143];
 -> ex_trigger_cmp_16;;
 
 ex_trigger_cmp_16_y
 <- concept_ui_y;
-=> nrel_ui_value: [314];
+=> nrel_ui_value: [202];
 -> ex_trigger_cmp_16;;
 
 ex_trigger_cmp_16_width
 <- concept_ui_width;
-=> nrel_ui_value: [120];
+=> nrel_ui_value: [269];
 -> ex_trigger_cmp_16;;
 
 ex_trigger_cmp_16_height
 <- concept_ui_height;
-=> nrel_ui_value: [36];
+=> nrel_ui_value: [16];
 -> ex_trigger_cmp_16;;
 
 ex_trigger_cmp_16_order
@@ -580,22 +565,22 @@ ex_trigger_cmp_20_name
 
 ex_trigger_cmp_20_x
 <- concept_ui_x;
-=> nrel_ui_value: [169];
+=> nrel_ui_value: [143];
 -> ex_trigger_cmp_20;;
 
 ex_trigger_cmp_20_y
 <- concept_ui_y;
-=> nrel_ui_value: [130];
+=> nrel_ui_value: [128];
 -> ex_trigger_cmp_20;;
 
 ex_trigger_cmp_20_width
 <- concept_ui_width;
-=> nrel_ui_value: [200];
+=> nrel_ui_value: [139];
 -> ex_trigger_cmp_20;;
 
 ex_trigger_cmp_20_height
 <- concept_ui_height;
-=> nrel_ui_value: [19];
+=> nrel_ui_value: [16];
 -> ex_trigger_cmp_20;;
 
 ex_trigger_cmp_20_order
@@ -620,16 +605,11 @@ ex_trigger_cmp_20_opacity
 
 ex_trigger_cmp_20_text_value
 <- concept_ui_text_value;
-=> nrel_ui_value: [My agent];
+=> nrel_ui_value: [Calculator window];
 -> ex_trigger_cmp_20;;
 
 ex_trigger_cmp_20_tooltip
 <- concept_ui_tooltip;
-=> nrel_ui_value: [];
--> ex_trigger_cmp_20;;
-
-ex_trigger_cmp_20_action_id
-<- concept_ui_action_id;
 => nrel_ui_value: [];
 -> ex_trigger_cmp_20;;
 
@@ -675,7 +655,7 @@ ex_trigger_cmp_20_font_weight
 
 ex_trigger_cmp_20_text_align
 <- concept_ui_text_align;
-=> nrel_ui_value: [center];
+=> nrel_ui_value: [left];
 -> ex_trigger_cmp_20;;
 
 ex_trigger_cmp_20_padding
@@ -708,17 +688,296 @@ ex_trigger_cmp_20_max_height
 => nrel_ui_value: [0];
 -> ex_trigger_cmp_20;;
 
+ex_trigger_cmp_21
+<- concept_ui_text_area;;
+
+ex_trigger_cmp_21 => nrel_ui_id: [ex_trigger_cmp_21];;
+
+ex_trigger_cmp_21_name
+<- concept_ui_name;
+=> nrel_ui_value: [Text area];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_x
+<- concept_ui_x;
+=> nrel_ui_value: [155];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_y
+<- concept_ui_y;
+=> nrel_ui_value: [268];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_width
+<- concept_ui_width;
+=> nrel_ui_value: [240];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_height
+<- concept_ui_height;
+=> nrel_ui_value: [35];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_order
+<- concept_ui_order;
+=> nrel_ui_value: [6];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_visible
+<- concept_ui_visible;
+=> nrel_ui_value: [true];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_enabled
+<- concept_ui_enabled;
+=> nrel_ui_value: [true];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_opacity
+<- concept_ui_opacity;
+=> nrel_ui_value: [1];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_text_value
+<- concept_ui_text_value;
+=> nrel_ui_value: [];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_tooltip
+<- concept_ui_tooltip;
+=> nrel_ui_value: [];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_background_color
+<- concept_ui_background_color;
+=> nrel_ui_value: [#ffffff];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_color
+<- concept_ui_color;
+=> nrel_ui_value: [#1a1a1a];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_border_color
+<- concept_ui_border_color;
+=> nrel_ui_value: [#6f6f6f];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_border_width
+<- concept_ui_border_width;
+=> nrel_ui_value: [1];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_border_style
+<- concept_ui_border_style;
+=> nrel_ui_value: [solid];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_corner_radius
+<- concept_ui_corner_radius;
+=> nrel_ui_value: [4];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_font_size
+<- concept_ui_font_size;
+=> nrel_ui_value: [13];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_font_weight
+<- concept_ui_font_weight;
+=> nrel_ui_value: [normal];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_text_align
+<- concept_ui_text_align;
+=> nrel_ui_value: [left];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_padding
+<- concept_ui_padding;
+=> nrel_ui_value: [4];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_margin
+<- concept_ui_margin;
+=> nrel_ui_value: [0];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_min_width
+<- concept_ui_min_width;
+=> nrel_ui_value: [0];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_min_height
+<- concept_ui_min_height;
+=> nrel_ui_value: [0];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_max_width
+<- concept_ui_max_width;
+=> nrel_ui_value: [0];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_21_max_height
+<- concept_ui_max_height;
+=> nrel_ui_value: [0];
+-> ex_trigger_cmp_21;;
+
+ex_trigger_cmp_25
+<- concept_ui_button;;
+
+ex_trigger_cmp_25 => nrel_ui_id: [ex_trigger_cmp_25];;
+
+ex_trigger_cmp_25_name
+<- concept_ui_name;
+=> nrel_ui_value: [Button];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_x
+<- concept_ui_x;
+=> nrel_ui_value: [212];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_y
+<- concept_ui_y;
+=> nrel_ui_value: [314];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_width
+<- concept_ui_width;
+=> nrel_ui_value: [120];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_height
+<- concept_ui_height;
+=> nrel_ui_value: [36];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_order
+<- concept_ui_order;
+=> nrel_ui_value: [7];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_visible
+<- concept_ui_visible;
+=> nrel_ui_value: [true];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_enabled
+<- concept_ui_enabled;
+=> nrel_ui_value: [true];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_opacity
+<- concept_ui_opacity;
+=> nrel_ui_value: [1];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_text_value
+<- concept_ui_text_value;
+=> nrel_ui_value: [Color by id];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_tooltip
+<- concept_ui_tooltip;
+=> nrel_ui_value: [];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_action_id
+<- concept_ui_action_id;
+=> nrel_ui_value: [action_change_color_by_id];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_background_color
+<- concept_ui_background_color;
+=> nrel_ui_value: [#e0e0e0];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_color
+<- concept_ui_color;
+=> nrel_ui_value: [#1a1a1a];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_border_color
+<- concept_ui_border_color;
+=> nrel_ui_value: [#6f6f6f];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_border_width
+<- concept_ui_border_width;
+=> nrel_ui_value: [1];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_border_style
+<- concept_ui_border_style;
+=> nrel_ui_value: [solid];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_corner_radius
+<- concept_ui_corner_radius;
+=> nrel_ui_value: [4];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_font_size
+<- concept_ui_font_size;
+=> nrel_ui_value: [13];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_font_weight
+<- concept_ui_font_weight;
+=> nrel_ui_value: [bold];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_text_align
+<- concept_ui_text_align;
+=> nrel_ui_value: [center];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_padding
+<- concept_ui_padding;
+=> nrel_ui_value: [0];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_margin
+<- concept_ui_margin;
+=> nrel_ui_value: [0];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_min_width
+<- concept_ui_min_width;
+=> nrel_ui_value: [0];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_min_height
+<- concept_ui_min_height;
+=> nrel_ui_value: [0];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_max_width
+<- concept_ui_max_width;
+=> nrel_ui_value: [0];
+-> ex_trigger_cmp_25;;
+
+ex_trigger_cmp_25_max_height
+<- concept_ui_max_height;
+=> nrel_ui_value: [0];
+-> ex_trigger_cmp_25;;
+
 ex_trigger => nrel_ui_has_component: ex_trigger_cmp_6;;
 ex_trigger => nrel_ui_has_component: ex_trigger_cmp_8;;
 ex_trigger => nrel_ui_has_component: ex_trigger_cmp_10;;
 ex_trigger => nrel_ui_has_component: ex_trigger_cmp_16;;
 ex_trigger => nrel_ui_has_component: ex_trigger_cmp_20;;
+ex_trigger => nrel_ui_has_component: ex_trigger_cmp_21;;
+ex_trigger => nrel_ui_has_component: ex_trigger_cmp_25;;
 
 ex_trigger => nrel_ui_contains: ex_trigger_cmp_6;;
 ex_trigger_cmp_6 => nrel_ui_contains: ex_trigger_cmp_10;;
 ex_trigger_cmp_6 => nrel_ui_contains: ex_trigger_cmp_8;;
 ex_trigger_cmp_6 => nrel_ui_contains: ex_trigger_cmp_16;;
 ex_trigger_cmp_6 => nrel_ui_contains: ex_trigger_cmp_20;;
-
-ex_trigger_cmp_16 => nrel_ui_input_target: ex_trigger_cmp_10;; 
+ex_trigger_cmp_6 => nrel_ui_contains: ex_trigger_cmp_21;;
+ex_trigger_cmp_6 => nrel_ui_contains: ex_trigger_cmp_25;;
+ex_trigger_cmp_16 => nrel_ui_input_target: ex_trigger_cmp_10;;
 ex_trigger_cmp_16 => nrel_ui_output_target: ex_trigger_cmp_8;;
+ex_trigger_cmp_25 => nrel_ui_input_target: ex_trigger_cmp_21;;

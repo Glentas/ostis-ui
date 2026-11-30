@@ -4,10 +4,10 @@
  * (See accompanying file COPYING.MIT or copy at http://opensource.org/licenses/MIT)
  */
 
-#include "agents/CalculatorAgent.hpp"
+#pragma once
 
-#include "CalculatorModule.hpp"
+#include <sc-memory/sc_module.hpp>
 
-using namespace calculatorModule;
-
-SC_MODULE_REGISTER(CalculatorModule)->Agent<CalculatorAgent>();
+class HTMLTranslatorModule : public ScModule
+{
+};

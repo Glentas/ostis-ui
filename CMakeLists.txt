@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.24)
 set(CMAKE_CXX_STANDARD 20)
-project(ostis-ui VERSION 0.1.0 LANGUAGES C CXX)
+project(ostis-ui VERSION 0.2.0 LANGUAGES C CXX)
 message(STATUS "Current project version: ${CMAKE_PROJECT_VERSION}")
 cmake_policy(SET CMP0048 NEW)
 
@@ -28,4 +28,7 @@ endif()
 
 find_package(sc-machine REQUIRED)
 
-add_subdirectory(translators)
+add_subdirectory(src)
+if(${SC_BUILD_TESTS})
+    add_subdirectory(tests)
+endif()

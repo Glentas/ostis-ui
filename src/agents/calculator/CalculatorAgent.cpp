@@ -15,7 +15,7 @@
 #include <sc-memory/sc_structure.hpp>
 #include <sc-memory/utils/sc_logger.hpp>
 
-#include "keynodes/CalculatorKeynodes.hpp"
+#include "CalculatorKeynodes.hpp"
 #include "CalculatorAgent.hpp"
 
 using namespace utils;

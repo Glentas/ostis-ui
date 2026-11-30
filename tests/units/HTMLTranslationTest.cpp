@@ -65,6 +65,7 @@ void TestHTMLTranslatorAgent(ScAgentContext & context, fs::path const & path)
   EXPECT_NE(resultLinkContent, "");
 
   {
+    fs::create_directories(rootPath / generatedFolder);
     auto htmlPath = rootPath / generatedFolder / (path.stem().string() + ".html");
     std::ofstream os(htmlPath);
     os << resultLinkContent;
