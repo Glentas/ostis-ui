@@ -44,7 +44,6 @@ ScAddr HTMLTranslator::TranslateSCToHTML(ScAgentContext & context, ScAddr const 
   }
 
   auto answerHTMLLink = context.GenerateLink();
-  ScAddr a;
   try
   {
     auto uiComponents = GetUIComponents(context, interfaceNode);
@@ -338,11 +337,12 @@ std::unordered_map<std::string, std::vector<std::string>> HTMLTranslator::BuildI
     std::vector<UIComponent> const & resolvedUIComponents)
 {
   std::unordered_map<std::string, std::vector<std::string>> interfaceAbstractTree;
-  auto const & containLinks = resolvedUILinks.at(UILinkType::Contains);
-  for (auto const & uiLink : containLinks)
-  {
-    interfaceAbstractTree[uiLink.Source].push_back(uiLink.Target);
-  }
+  auto const & containLinks_it = resolvedUILinks.find(UILinkType::Contains);
+  if (containLinks_it != resolvedUILinks.cend())
+    for (auto const & uiLink : containLinks_it->second)
+    {
+      interfaceAbstractTree[uiLink.Source].push_back(uiLink.Target);
+    }
   return interfaceAbstractTree;
 }
 
@@ -602,8 +602,6 @@ std::string HTMLTranslator::BuildHTML(
       {
         rootComponents.insert(uiComponent.ID);
       }
-      auto ID = uiComponent.ID;
-      uiComponentByID.emplace(std::move(ID), std::move(uiComponent));
     }
   }
 
@@ -613,6 +611,12 @@ std::string HTMLTranslator::BuildHTML(
     {
       rootComponents.insert(uiComponent.ID);
     }
+  }
+
+  for (auto & uiComponent : uiComponents)
+  {
+    auto ID = uiComponent.ID;
+    uiComponentByID.emplace(std::move(ID), std::move(uiComponent));
   }
 
   if (rootComponents.empty())
