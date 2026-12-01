@@ -1,2 +1,3 @@
 add_subdirectory(calculator)
 add_subdirectory(colorer)
+add_subdirectory(interface-translator)

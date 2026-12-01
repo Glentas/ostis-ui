@@ -1,3 +1,4 @@
+
 /*
  * This source file is part of an OSTIS project. For the latest info, see
  * http://ostis.net Distributed under the MIT License (See accompanying file
@@ -10,38 +11,21 @@
 #include <string_view>
 #include <vector>
 
-#include <sc-memory/sc_addr.hpp>
-#include <sc-memory/sc_agent.hpp>
-#include <sc-memory/sc_memory.hpp>
+#include "AbstractUIModel.hpp"
 
-#include "utils/AbstractUIModel.hpp"
-
-namespace htmlTranslationModule
+namespace htmltranslator
 {
 class HTMLTranslator
 {
 public:
-  static ScAddr TranslateSCToHTML(ScAgentContext & context, ScAddr const & interfaceNode);
+  static std::string GenerateHTML(
+      std::unordered_map<UILinkType, std::vector<UILink>> && resolvedUILinks,
+      std::vector<UIComponent> && resolvedUIComponents);
 
 private:
-  static ScAddrUnorderedSet GetUIComponents(ScAgentContext & context, ScAddr const & interfaceNode);
-  static std::unordered_map<UILinkType, std::vector<std::pair<ScAddr, ScAddr>>> GetUILinks(
-      ScAgentContext & context,
-      ScAddrUnorderedSet const & uiComponents);
-  static UIComponentType ResolveUIComponentType(ScAgentContext & context, ScAddr const & uiComponent);
-  static std::vector<std::pair<ScAddr, UIComponent>> GetMappedUIComponents(
-      ScAgentContext & context,
-      ScAddrUnorderedSet const & uiComponents);
-  static std::unordered_map<UILinkType, std::vector<UILink>> ResolveUILinks(
-      ScAgentContext & context,
-      std::unordered_map<UILinkType, std::vector<std::pair<ScAddr, ScAddr>>> const & uiLinks,
-      std::vector<std::pair<ScAddr, UIComponent>> const & mappedUIComponents);
-  static std::vector<UIComponent> ResolveUIComponents(
-      std::vector<std::pair<ScAddr, UIComponent>> && mappedUIComponents);
   static std::unordered_map<std::string, std::vector<std::string>> BuildInterfaceAbstractTree(
       std::unordered_map<UILinkType, std::vector<UILink>> const & resolvedUILinks,
       std::vector<UIComponent> const & resolvedUIComponents);
-  // ---------------------------
   static UIComponent GenerateFakeRootComponent(std::vector<UIComponent> const & uiComponents);
   static std::string GenerateParams(
       UIComponent const & parentComponent,
@@ -65,4 +49,4 @@ private:
   constexpr inline static std::string_view className = "HTMLTranslator";
 };
 
-}  // namespace htmlTranslationModule
+}  // namespace htmltranslator

@@ -6,33 +6,31 @@
 
 #pragma once
 
-#include <unordered_map>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 
 #include <sc-memory/sc_addr.hpp>
 #include <sc-memory/sc_agent.hpp>
 #include <sc-memory/sc_memory.hpp>
 
-#include "utils/AbstractUIModel.hpp"
+#include "AbstractUIModel.hpp"
 
 using namespace utils;
 
-namespace htmlTranslationModule
-{
+namespace iftranslator {
 
-class ParameterRetriever
-{
+class ParameterRetriever {
 public:
-  static std::unordered_map<UIParamType, std::string> GetUIComponentParams(
-      ScAgentContext & context,
-      ScAddr const & uiComponent);
+  static std::unordered_map<htmltranslator::UIParamType, std::string>
+  GetUIComponentParams(ScAgentContext &context, ScAddr const &uiComponent);
 
 private:
-  static ScAddrUnorderedSet GetUIComponentRawParams(ScAgentContext & context, ScAddr const & uiComponent);
+  static ScAddrUnorderedSet GetUIComponentRawParams(ScAgentContext &context,
+                                                    ScAddr const &uiComponent);
 
 private:
   static constexpr inline std::string_view className = "ParameterRetriever";
 };
 
-}  // namespace htmlTranslationModule
+} // namespace iftranslator

@@ -128,7 +128,8 @@ ReflowComments: true
 RemoveBracesLLVM: false
 SeparateDefinitionBlocks: Always
 ShortNamespaceLines: 0
-SortIncludes: Never
+SortIncludes: 
+  Enabled: true
 SortJavaStaticImport: Before
 SortUsingDeclarations: true
 SpaceAfterCStyleCast: false

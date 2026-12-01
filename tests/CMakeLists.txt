@@ -1,4 +1,4 @@
-project(ostis-ui-html-translator-agent-test)
+project(ostis-ui-interface-translator-agent-test)
 set(HTML_TRANSLATOR_AGENT_TEST_SOURCES
     "units/HTMLTranslationAgentTest.cpp"
     "units/HTMLTranslationTest.cpp"
@@ -8,7 +8,7 @@ add_executable(${PROJECT_NAME} ${HTML_TRANSLATOR_AGENT_TEST_SOURCES})
 target_link_libraries(
     ${PROJECT_NAME}
     LINK_PRIVATE GTest::gtest_main
-    LINK_PRIVATE ostis-ui-html-translator
+    LINK_PRIVATE ostis-ui-interface-translator
     LINK_PRIVATE sc-machine::sc-builder-lib
 )
 

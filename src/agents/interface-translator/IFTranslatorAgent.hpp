@@ -8,14 +8,14 @@
 
 #include <sc-memory/sc_agent.hpp>
 
-namespace htmlTranslationModule
+namespace iftranslator
 {
 
-class HTMLTranslatorAgent : public ScActionInitiatedAgent
+class IFTranslatorAgent : public ScActionInitiatedAgent
 {
 public:
   ScAddr GetActionClass() const override;
 
   ScResult DoProgram(ScActionInitiatedEvent const & event, ScAction & action) override;
 };
-}  // namespace htmlTranslationModule
+}  // namespace iftranslator

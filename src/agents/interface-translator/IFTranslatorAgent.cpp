@@ -32,16 +32,16 @@ variable <name, (sc-template | sc-action) -> nested template -> variable <name,
 #include <sc-memory/sc_result.hpp>
 #include <sc-memory/sc_structure.hpp>
 
-#include "html-translator/HTMLTranslator.hpp"
-#include "keynodes/HTMLTranslatorKeynodes.hpp"
+#include "IFTranslator.hpp"
+#include "IFTranslatorKeynodes.hpp"
 
-#include "HTMLTranslatorAgent.hpp"
+#include "IFTranslatorAgent.hpp"
 
 using namespace utils;
 
-namespace htmlTranslationModule
+namespace iftranslator
 {
-ScResult HTMLTranslatorAgent::DoProgram(ScActionInitiatedEvent const & event, ScAction & action)
+ScResult IFTranslatorAgent::DoProgram(ScActionInitiatedEvent const & event, ScAction & action)
 {
   auto const [interfaceNode] = action.GetArguments<1>();
 
@@ -52,7 +52,7 @@ ScResult HTMLTranslatorAgent::DoProgram(ScActionInitiatedEvent const & event, Sc
   }
 
   // Returns ScLink with html representation of given UI component
-  ScAddr answerHTMLLink = HTMLTranslator::TranslateSCToHTML(m_context, interfaceNode);
+  ScAddr answerHTMLLink = IFTranslator::TranslateSCToHTML(m_context, interfaceNode);
 
   // Create agent answer and finish agent work
   ScStructure structAddr = m_context.GenerateStructure();
@@ -61,9 +61,9 @@ ScResult HTMLTranslatorAgent::DoProgram(ScActionInitiatedEvent const & event, Sc
   return action.FinishSuccessfully();
 }
 
-ScAddr HTMLTranslatorAgent::GetActionClass() const
+ScAddr IFTranslatorAgent::GetActionClass() const
 {
-  return HTMLTranslatorKeynodes::action_translate_sc_to_html;
+  return IFTranslatorKeynodes::action_translate_sc_to_html;
 }
 
-}  // namespace htmlTranslationModule
+}  // namespace iftranslator

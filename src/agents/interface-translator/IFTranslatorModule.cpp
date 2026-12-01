@@ -4,4 +4,10 @@
  * COPYING.MIT or copy at http://opensource.org/licenses/MIT)
  */
 
- #include "HTMLTagMapper.hpp"
+#include "IFTranslatorAgent.hpp"
+
+#include "IFTranslatorModule.hpp"
+
+using namespace iftranslator;
+
+SC_MODULE_REGISTER(IFTranslatorModule)->Agent<IFTranslatorAgent>();

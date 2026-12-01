@@ -1,1 +1,1 @@
-add_subdirectory(HTMLTranslatorModule)
+add_subdirectory(HTML)

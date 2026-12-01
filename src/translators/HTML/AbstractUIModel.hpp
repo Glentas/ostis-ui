@@ -10,7 +10,7 @@
 #include <string>
 #include <unordered_map>
 
-namespace htmlTranslationModule
+namespace htmltranslator
 {
 enum class UIComponentType : std::uint8_t
 {
@@ -84,4 +84,4 @@ struct UILink
   std::string Source;
   std::string Target;
 };
-}  // namespace htmlTranslationModule
+}  // namespace htmltranslator

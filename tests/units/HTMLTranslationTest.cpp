@@ -6,20 +6,20 @@
 
 #include <filesystem>
 
+#include <sc-memory/test/sc_test.hpp>
 #include <fstream>
 #include <sc-builder/scs_loader.hpp>
-#include <sc-memory/test/sc_test.hpp>
 
-#include <sc-agents-common/utils/IteratorUtils.hpp>
 #include <sc-memory/sc_agent.hpp>
 #include <sc-memory/utils/sc_logger.hpp>
+#include <sc-agents-common/utils/IteratorUtils.hpp>
 
-#include "agents/HTMLTranslatorAgent.hpp"
-#include "keynodes/HTMLTranslatorKeynodes.hpp"
+#include "IFTranslatorAgent.hpp"
+#include "IFTranslatorKeynodes.hpp"
 
 namespace fs = std::filesystem;
 
-using namespace htmlTranslationModule;
+using namespace iftranslator;
 
 namespace htmlTranslatorAgentTest
 {
@@ -44,13 +44,13 @@ void loadKB(ScAgentContext & context, ScsLoader & loader, fs::path const & kbPat
 
 void TestHTMLTranslatorAgent(ScAgentContext & context, fs::path const & path)
 {
-  context.SubscribeAgent<HTMLTranslatorAgent>();
+  context.SubscribeAgent<IFTranslatorAgent>();
 
   // Call the agent, get and validate result
   ScAddr actionNode = context.SearchElementBySystemIdentifier(path.stem());
   EXPECT_TRUE(context.IsElement(actionNode));
 
-  ScAction action = context.GenerateAction(HTMLTranslatorKeynodes::action_translate_sc_to_html);
+  ScAction action = context.GenerateAction(IFTranslatorKeynodes::action_translate_sc_to_html);
   action.SetArguments(actionNode);
   action.InitiateAndWait();
 
@@ -71,7 +71,7 @@ void TestHTMLTranslatorAgent(ScAgentContext & context, fs::path const & path)
     os << resultLinkContent;
   }
 
-  context.UnsubscribeAgent<HTMLTranslatorAgent>();
+  context.UnsubscribeAgent<IFTranslatorAgent>();
 }
 
 TEST_F(HTMLTranslatorAgentTest, TranslateUi)

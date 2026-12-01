@@ -6,29 +6,29 @@
 
 #include "ParameterRetriever.hpp"
 
-#include "utils/AbstractUIModel.hpp"
-#include "utils/HTMLTagMapper.hpp"
+#include "AbstractUIModel.hpp"
+#include "HTMLTagMapper.hpp"
+
 #include <format>
 #include <string>
+#include <unordered_map>
 
+#include <sc-agents-common/utils/IteratorUtils.hpp>
 #include <sc-memory/sc_addr.hpp>
 #include <sc-memory/sc_keynodes.hpp>
 #include <sc-memory/sc_template.hpp>
 #include <sc-memory/sc_type.hpp>
-#include <sc-agents-common/utils/IteratorUtils.hpp>
 
-#include "keynodes/HTMLTranslatorKeynodes.hpp"
-#include <unordered_map>
+#include "IFTranslatorKeynodes.hpp"
 
 using namespace utils;
+using namespace htmltranslator;
 
-namespace htmlTranslationModule
-{
+namespace iftranslator {
 
-std::unordered_map<UIParamType, std::string> ParameterRetriever::GetUIComponentParams(
-    ScAgentContext & context,
-    ScAddr const & uiComponent)
-{
+std::unordered_map<UIParamType, std::string>
+ParameterRetriever::GetUIComponentParams(ScAgentContext &context,
+                                         ScAddr const &uiComponent) {
   std::unordered_map<UIParamType, std::string> params;
 
   auto const rawUIParams = GetUIComponentRawParams(context, uiComponent);
@@ -36,13 +36,13 @@ std::unordered_map<UIParamType, std::string> ParameterRetriever::GetUIComponentP
   auto constexpr uiComponentParamLinkAlias = "_ui_param_link";
   auto constexpr uiComponentParamClassAlias = "_ui_param_class";
 
-  for (auto const & uiParam : rawUIParams)
-  {
+  for (auto const &uiParam : rawUIParams) {
     ScTemplate componentParamTemplate;
     //
     // uiParamClass - - - - - -> uiParam
     //
-    componentParamTemplate.Triple(uiComponentParamClassAlias, ScType::VarPermPosArc, uiParam);
+    componentParamTemplate.Triple(uiComponentParamClassAlias,
+                                  ScType::VarPermPosArc, uiParam);
 
     //
     // uiParam = = = = = => _param_content_link
@@ -56,32 +56,28 @@ std::unordered_map<UIParamType, std::string> ParameterRetriever::GetUIComponentP
     //          nrel_ui_value
     //
     componentParamTemplate.Quintuple(
-        uiParam,
-        ScType::VarCommonArc,
-        uiComponentParamLinkAlias,
-        ScType::VarPermPosArc,
-        HTMLTranslatorKeynodes::nrel_ui_value);
+        uiParam, ScType::VarCommonArc, uiComponentParamLinkAlias,
+        ScType::VarPermPosArc, IFTranslatorKeynodes::nrel_ui_value);
 
-    try
-    {
+    try {
       context.SearchByTemplateInterruptibly(
-          componentParamTemplate,
-          [&](ScTemplateSearchResultItem const & item)
-          {
+          componentParamTemplate, [&](ScTemplateSearchResultItem const &item) {
             ScAddr uiParamValue;
             ScAddr uiParamType;
             item.Get(uiComponentParamLinkAlias, uiParamValue);
             item.Get(uiComponentParamClassAlias, uiParamType);
-            auto type = HTMLTagMapper::GetUIParamTypeByKeynodeHash().at(uiParamType.Hash());
+            const auto identificator =
+                context.GetElementSystemIdentifier(uiParamType);
+            auto type =
+                HTMLTagMapper::GetUIParamTypeByKeynodeHash().at(identificator);
             std::string value;
             context.GetLinkContent(uiParamValue, value);
             params.emplace(type, std::move(value));
             return ScTemplateSearchRequest::STOP;
           });
-    }
-    catch (std::exception const & e)
-    {
-      auto const message = std::format("{}: search by template failed: {}.", className, e.what());
+    } catch (std::exception const &e) {
+      auto const message = std::format("{}: search by template failed: {}.",
+                                       className, e.what());
       SC_LOG_ERROR(message);
       throw std::runtime_error(message);
     }
@@ -89,8 +85,9 @@ std::unordered_map<UIParamType, std::string> ParameterRetriever::GetUIComponentP
   return params;
 }
 
-ScAddrUnorderedSet ParameterRetriever::GetUIComponentRawParams(ScAgentContext & context, ScAddr const & uiComponent)
-{
+ScAddrUnorderedSet
+ParameterRetriever::GetUIComponentRawParams(ScAgentContext &context,
+                                            ScAddr const &uiComponent) {
   ScAddrUnorderedSet rawUIParams;
 
   ScTemplate rawUIParamTemplate;
@@ -112,30 +109,23 @@ ScAddrUnorderedSet ParameterRetriever::GetUIComponentRawParams(ScAgentContext & 
   //
   //          nrel_ui_value
   //
-  rawUIParamTemplate.Quintuple(
-      uiParamAlias,
-      ScType::VarCommonArc,
-      ScType::VarNodeLink,
-      ScType::VarPermPosArc,
-      HTMLTranslatorKeynodes::nrel_ui_value);
+  rawUIParamTemplate.Quintuple(uiParamAlias, ScType::VarCommonArc,
+                               ScType::VarNodeLink, ScType::VarPermPosArc,
+                               IFTranslatorKeynodes::nrel_ui_value);
 
-  try
-  {
-    context.SearchByTemplate(
-        rawUIParamTemplate,
-        [&](ScTemplateSearchResultItem const & item)
-        {
-          ScAddr uiParam;
-          item.Get(uiParamAlias, uiParam);
-          rawUIParams.insert(std::move(uiParam));
-        });
-  }
-  catch (std::exception const & e)
-  {
-    auto const message = std::format("{}: search by template failed: {}.", className, e.what());
+  try {
+    context.SearchByTemplate(rawUIParamTemplate,
+                             [&](ScTemplateSearchResultItem const &item) {
+                               ScAddr uiParam;
+                               item.Get(uiParamAlias, uiParam);
+                               rawUIParams.insert(std::move(uiParam));
+                             });
+  } catch (std::exception const &e) {
+    auto const message =
+        std::format("{}: search by template failed: {}.", className, e.what());
     SC_LOG_ERROR(message);
     throw std::runtime_error(message);
   }
   return rawUIParams;
 }
-}  // namespace htmlTranslationModule
+} // namespace iftranslator

@@ -9,9 +9,9 @@
 #include <sc-memory/sc_keynodes.hpp>
 #include <sc-memory/sc_type.hpp>
 
-namespace htmlTranslationModule
+namespace iftranslator
 {
-class HTMLTranslatorKeynodes : public ScKeynodes
+class IFTranslatorKeynodes : public ScKeynodes
 {
 public:
   static inline ScKeynode const action_translate_sc_to_html{"action_translate_sc_to_html", ScType::ConstNodeClass};
@@ -76,4 +76,4 @@ public:
   static inline ScKeynode const concept_ui_max_height{"concept_ui_max_height", ScType::ConstNodeClass};
 };
 
-}  // namespace htmlTranslationModule
+}  // namespace iftranslator
