@@ -4,7 +4,7 @@ set(IF_TRANSLATOR_SOURCES
 	"IFTranslatorModule.cpp"
 	"IFTranslatorAgent.cpp"
     "IFTranslator.cpp"
-    "ParameterRetriever.cpp"
+    "IFParameterRetriever.cpp"
 )
 
 set(IF_TRANSLATOR_HEADERS
@@ -12,7 +12,7 @@ set(IF_TRANSLATOR_HEADERS
     "IFTranslatorKeynodes.hpp"
     "IFTranslatorAgent.hpp"
     "IFTranslator.hpp"
-    "ParameterRetriever.hpp"
+    "IFParameterRetriever.hpp"
 )
 
 add_library(${PROJECT_NAME}
