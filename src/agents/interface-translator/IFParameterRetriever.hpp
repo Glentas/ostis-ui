@@ -18,19 +18,21 @@
 
 using namespace utils;
 
-namespace iftranslator {
+namespace iftranslator
+{
 
-class IFParameterRetriever {
+class IFParameterRetriever
+{
 public:
-  static std::unordered_map<htmltranslator::UIParamType, std::string>
-  GetUIComponentParams(ScAgentContext &context, ScAddr const &uiComponent);
+  static std::unordered_map<htmltranslator::UIParamType, std::string> GetUIComponentParams(
+      ScAgentContext & context,
+      ScAddr const & uiComponent);
 
 private:
-  static ScAddrUnorderedSet GetUIComponentRawParams(ScAgentContext &context,
-                                                    ScAddr const &uiComponent);
+  static ScAddrUnorderedSet GetUIComponentRawParams(ScAgentContext & context, ScAddr const & uiComponent);
 
 private:
   static constexpr inline std::string_view className = "IFParameterRetriever";
 };
 
-} // namespace iftranslator
+}  // namespace iftranslator

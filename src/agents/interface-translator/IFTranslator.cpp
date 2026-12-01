@@ -11,18 +11,19 @@
 #include <sc-memory/sc_template.hpp>
 #include <sc-memory/sc_type.hpp>
 #include <sc-memory/utils/sc_logger.hpp>
+#include <optional>
 #include <sc-agents-common/utils/IteratorUtils.hpp>
 
 #include "HTMLTagMapper.hpp"
 #include "HTMLTranslator.hpp"
-#include "IFTranslatorKeynodes.hpp"
 #include "IFParameterRetriever.hpp"
+#include "IFTranslatorKeynodes.hpp"
 
 using namespace htmltranslator;
 
 namespace iftranslator
 {
-ScAddr IFTranslator::TranslateSCToHTML(ScAgentContext & context, ScAddr const & interfaceNode)
+std::optional<ScAddr> IFTranslator::TranslateSCToHTML(ScAgentContext & context, ScAddr const & interfaceNode)
 {
   if (!context.IsElement(interfaceNode))
   {
@@ -32,7 +33,7 @@ ScAddr IFTranslator::TranslateSCToHTML(ScAgentContext & context, ScAddr const & 
         interfaceNode.GetRealAddr().seg,
         interfaceNode.GetRealAddr().offset);
     SC_LOG_ERROR(message);
-    throw std::runtime_error(message);
+    return std::nullopt;
   }
 
   auto answerHTMLLink = context.GenerateLink();
@@ -51,6 +52,7 @@ ScAddr IFTranslator::TranslateSCToHTML(ScAgentContext & context, ScAddr const & 
   {
     auto const message = std::format("{}: caught exception while generating interface: {}", className, e.what());
     SC_LOG_ERROR(message);
+    return std::nullopt;
   }
 
   ScAddr arcAddr = context.GenerateConnector(ScType::ConstCommonArc, interfaceNode, answerHTMLLink);
@@ -59,6 +61,7 @@ ScAddr IFTranslator::TranslateSCToHTML(ScAgentContext & context, ScAddr const & 
   {
     auto const message = std::format("{}: given result link is invalid.", className);
     SC_LOG_ERROR(message);
+    return std::nullopt;
   }
   return answerHTMLLink;
 }
@@ -101,7 +104,6 @@ ScAddrUnorderedSet IFTranslator::GetUIComponents(ScAgentContext & context, ScAdd
   catch (std::exception const & e)
   {
     auto const message = std::format("{}: search by template failed: {}.", className, e.what());
-    SC_LOG_ERROR(message);
     throw std::runtime_error(message);
   }
 
@@ -148,7 +150,6 @@ std::unordered_map<UILinkType, std::vector<std::pair<ScAddr, ScAddr>>> IFTransla
       catch (std::exception const & e)
       {
         auto const message = std::format("{}: search by template failed: {}.", className, e.what());
-        SC_LOG_ERROR(message);
         throw std::runtime_error(message);
       }
     }
@@ -180,7 +181,6 @@ UIComponentType IFTranslator::ResolveUIComponentType(ScAgentContext & context, S
   catch (std::exception const & e)
   {
     auto const message = std::format("{}: search by template failed: {}.", className, e.what());
-    SC_LOG_ERROR(message);
     throw std::runtime_error(message);
   }
 
@@ -208,7 +208,6 @@ UIComponentType IFTranslator::ResolveUIComponentType(ScAgentContext & context, S
     catch (std::exception const & e)
     {
       auto const message = std::format("{}: search by template failed: {}.", className, e.what());
-      SC_LOG_ERROR(message);
       throw std::runtime_error(message);
     }
   }
@@ -257,7 +256,6 @@ std::vector<std::pair<ScAddr, UIComponent>> IFTranslator::GetMappedUIComponents(
     catch (std::exception const & e)
     {
       auto const message = std::format("{}: search by template failed: {}.", className, e.what());
-      SC_LOG_ERROR(message);
       throw std::runtime_error(message);
     }
   }
@@ -284,7 +282,6 @@ std::unordered_map<UILinkType, std::vector<UILink>> IFTranslator::ResolveUILinks
     if (res_it == mappedUIComponents.cend())
     {
       auto const message = std::format("{}: link's corresponding node is not found.", className);
-      SC_LOG_ERROR(message);
       throw std::runtime_error(message);
     }
     return res_it->second.ID;

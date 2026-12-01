@@ -47,13 +47,18 @@ ScResult IFTranslatorAgent::DoProgram(ScActionInitiatedEvent const & event, ScAc
 
   if (!interfaceNode.IsValid())
   {
-    SC_LOG_ERROR("Given UI element is invalid.");
+    SC_LOG_ERROR("Given UI element is invalid");
     return action.FinishUnsuccessfully();
   }
 
   // Returns ScLink with html representation of given UI component
-  ScAddr answerHTMLLink = IFTranslator::TranslateSCToHTML(m_context, interfaceNode);
-
+  auto answer = IFTranslator::TranslateSCToHTML(m_context, interfaceNode);
+  if (!answer)
+  {
+    SC_LOG_ERROR("Translation was unsuccessful");
+    return action.FinishUnsuccessfully();
+  }
+  auto answerHTMLLink = *answer;
   // Create agent answer and finish agent work
   ScStructure structAddr = m_context.GenerateStructure();
   structAddr << answerHTMLLink;

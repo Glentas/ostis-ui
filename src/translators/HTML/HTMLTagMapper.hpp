@@ -197,7 +197,7 @@ const DEFAULT_MAP = [)" + mapPairs
                            + R"(];
 
 // before-event fires prior to commit: re-read twice to survive a slow transaction
-const REPAINT_DELAYS_MS = [30, 250];
+const REPAINT_DELAYS_MS = [10, 30, 100, 250];
 
 function toCssValue(prop, data)
 {

@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <optional>
 #include <string_view>
 #include <vector>
 
@@ -15,38 +16,31 @@
 
 #include "AbstractUIModel.hpp"
 
-namespace iftranslator {
-class IFTranslator {
+namespace iftranslator
+{
+class IFTranslator
+{
 public:
-  static ScAddr TranslateSCToHTML(ScAgentContext &context,
-                                  ScAddr const &interfaceNode);
+  static std::optional<ScAddr> TranslateSCToHTML(ScAgentContext & context, ScAddr const & interfaceNode);
 
 private:
-  static ScAddrUnorderedSet GetUIComponents(ScAgentContext &context,
-                                            ScAddr const &interfaceNode);
-  static std::unordered_map<htmltranslator::UILinkType,
-                            std::vector<std::pair<ScAddr, ScAddr>>>
-  GetUILinks(ScAgentContext &context, ScAddrUnorderedSet const &uiComponents);
-  static htmltranslator::UIComponentType
-  ResolveUIComponentType(ScAgentContext &context, ScAddr const &uiComponent);
-  static std::vector<std::pair<ScAddr, htmltranslator::UIComponent>>
-  GetMappedUIComponents(ScAgentContext &context,
-                        ScAddrUnorderedSet const &uiComponents);
-  static std::unordered_map<htmltranslator::UILinkType,
-                            std::vector<htmltranslator::UILink>>
-  ResolveUILinks(
-      ScAgentContext &context,
-      std::unordered_map<htmltranslator::UILinkType,
-                         std::vector<std::pair<ScAddr, ScAddr>>> const &uiLinks,
-      std::vector<std::pair<ScAddr, htmltranslator::UIComponent>> const
-          &mappedUIComponents);
+  static ScAddrUnorderedSet GetUIComponents(ScAgentContext & context, ScAddr const & interfaceNode);
+  static std::unordered_map<htmltranslator::UILinkType, std::vector<std::pair<ScAddr, ScAddr>>> GetUILinks(
+      ScAgentContext & context,
+      ScAddrUnorderedSet const & uiComponents);
+  static htmltranslator::UIComponentType ResolveUIComponentType(ScAgentContext & context, ScAddr const & uiComponent);
+  static std::vector<std::pair<ScAddr, htmltranslator::UIComponent>> GetMappedUIComponents(
+      ScAgentContext & context,
+      ScAddrUnorderedSet const & uiComponents);
+  static std::unordered_map<htmltranslator::UILinkType, std::vector<htmltranslator::UILink>> ResolveUILinks(
+      ScAgentContext & context,
+      std::unordered_map<htmltranslator::UILinkType, std::vector<std::pair<ScAddr, ScAddr>>> const & uiLinks,
+      std::vector<std::pair<ScAddr, htmltranslator::UIComponent>> const & mappedUIComponents);
   static std::vector<htmltranslator::UIComponent> ResolveUIComponents(
-      std::vector<std::pair<ScAddr, htmltranslator::UIComponent>>
-          &&mappedUIComponents);
-
+      std::vector<std::pair<ScAddr, htmltranslator::UIComponent>> && mappedUIComponents);
 
 private:
   constexpr inline static std::string_view className = "IFTranslator";
 };
 
-} // namespace iftranslator
+}  // namespace iftranslator
