@@ -9,7 +9,7 @@
 #include <sc-memory/sc_keynodes.hpp>
 #include <sc-memory/sc_type.hpp>
 
-namespace colorerModule
+namespace colorer
 {
 class ColorerKeynodes : public ScKeynodes
 {
@@ -17,4 +17,4 @@ public:
   static inline ScKeynode const action_change_color_by_id{"action_change_color_by_id", ScType::ConstNodeClass};
 };
 
-}  // namespace colorerModule
+}  // namespace colorer
