@@ -4,7 +4,7 @@
  * COPYING.MIT or copy at http://opensource.org/licenses/MIT)
  */
 
-#include "ParameterRetriever.hpp"
+#include "IFParameterRetriever.hpp"
 
 #include "AbstractUIModel.hpp"
 #include "HTMLTagMapper.hpp"
@@ -27,7 +27,7 @@ using namespace htmltranslator;
 namespace iftranslator {
 
 std::unordered_map<UIParamType, std::string>
-ParameterRetriever::GetUIComponentParams(ScAgentContext &context,
+IFParameterRetriever::GetUIComponentParams(ScAgentContext &context,
                                          ScAddr const &uiComponent) {
   std::unordered_map<UIParamType, std::string> params;
 
@@ -86,7 +86,7 @@ ParameterRetriever::GetUIComponentParams(ScAgentContext &context,
 }
 
 ScAddrUnorderedSet
-ParameterRetriever::GetUIComponentRawParams(ScAgentContext &context,
+IFParameterRetriever::GetUIComponentRawParams(ScAgentContext &context,
                                             ScAddr const &uiComponent) {
   ScAddrUnorderedSet rawUIParams;
 

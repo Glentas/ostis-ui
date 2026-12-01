@@ -16,7 +16,7 @@
 #include "HTMLTagMapper.hpp"
 #include "HTMLTranslator.hpp"
 #include "IFTranslatorKeynodes.hpp"
-#include "ParameterRetriever.hpp"
+#include "IFParameterRetriever.hpp"
 
 using namespace htmltranslator;
 
@@ -224,7 +224,7 @@ std::vector<std::pair<ScAddr, UIComponent>> IFTranslator::GetMappedUIComponents(
   for (auto const & uiComponent : uiComponents)
   {
     auto type = ResolveUIComponentType(context, uiComponent);
-    auto params = ParameterRetriever::GetUIComponentParams(context, uiComponent);
+    auto params = IFParameterRetriever::GetUIComponentParams(context, uiComponent);
     constexpr auto uiComponentClassAlias = "_ui_component_class", uiComponentIDAlias = "_ui_component_id";
     ScTemplate uiComponentTemplate;
     //

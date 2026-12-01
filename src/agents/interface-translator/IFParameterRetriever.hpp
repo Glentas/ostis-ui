@@ -20,7 +20,7 @@ using namespace utils;
 
 namespace iftranslator {
 
-class ParameterRetriever {
+class IFParameterRetriever {
 public:
   static std::unordered_map<htmltranslator::UIParamType, std::string>
   GetUIComponentParams(ScAgentContext &context, ScAddr const &uiComponent);
@@ -30,7 +30,7 @@ private:
                                                     ScAddr const &uiComponent);
 
 private:
-  static constexpr inline std::string_view className = "ParameterRetriever";
+  static constexpr inline std::string_view className = "IFParameterRetriever";
 };
 
 } // namespace iftranslator

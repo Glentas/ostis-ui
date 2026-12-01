@@ -8,7 +8,7 @@
 
 #include <sc-memory/sc_agent.hpp>
 
-namespace colorerModule
+namespace colorer
 {
 class ColorerAgent : public ScActionInitiatedAgent
 {
@@ -17,4 +17,4 @@ public:
 
   ScResult DoProgram(ScActionInitiatedEvent const & event, ScAction & action) override;
 };
-}  // namespace colorerModule
+}  // namespace colorer

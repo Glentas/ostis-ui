@@ -17,8 +17,8 @@
 #include <sc-memory/sc_template.hpp>
 #include <sc-memory/utils/sc_logger.hpp>
 
-#include "ColorerKeynodes.hpp"
 #include "ColorerAgent.hpp"
+#include "ColorerKeynodes.hpp"
 
 using namespace utils;
 
@@ -38,7 +38,7 @@ std::string get_color()
 }
 }  // namespace
 
-namespace colorerModule
+namespace colorer
 {
 ScResult ColorerAgent::DoProgram(ScActionInitiatedEvent const & event, ScAction & action)
 {
@@ -123,4 +123,4 @@ ScAddr ColorerAgent::GetActionClass() const
   return ColorerKeynodes::action_change_color_by_id;
 }
 
-}  // namespace colorerModule
+}  // namespace colorer

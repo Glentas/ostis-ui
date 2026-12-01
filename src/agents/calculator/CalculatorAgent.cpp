@@ -4,10 +4,10 @@
  * COPYING.MIT or copy at http://opensource.org/licenses/MIT)
  */
 
-#include <string>
 #include <cctype>
 #include <cmath>
 #include <stdexcept>
+#include <string>
 
 #include <sc-memory/sc_action.hpp>
 #include <sc-memory/sc_event.hpp>
@@ -15,8 +15,8 @@
 #include <sc-memory/sc_structure.hpp>
 #include <sc-memory/utils/sc_logger.hpp>
 
-#include "CalculatorKeynodes.hpp"
 #include "CalculatorAgent.hpp"
+#include "CalculatorKeynodes.hpp"
 
 using namespace utils;
 
@@ -198,7 +198,7 @@ std::string calc(std::string const & input)
   }
 }
 
-namespace calculatorModule
+namespace calculator
 {
 ScResult CalculatorAgent::DoProgram(ScActionInitiatedEvent const & event, ScAction & action)
 {
@@ -230,4 +230,4 @@ ScAddr CalculatorAgent::GetActionClass() const
   return CalculatorKeynodes::action_calculate_or_append;
 }
 
-}  // namespace calculatorModule
+}  // namespace calculator

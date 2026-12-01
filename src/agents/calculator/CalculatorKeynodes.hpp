@@ -9,7 +9,7 @@
 #include <sc-memory/sc_keynodes.hpp>
 #include <sc-memory/sc_type.hpp>
 
-namespace calculatorModule
+namespace calculator
 {
 class CalculatorKeynodes : public ScKeynodes
 {
@@ -18,4 +18,4 @@ public:
   static inline ScKeynode const concept_accumulator_link{"concept_accumulator_link", ScType::ConstNodeLink};
 };
 
-}  // namespace calculatorModule
+}  // namespace calculator

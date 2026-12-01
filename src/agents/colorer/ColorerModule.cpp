@@ -8,6 +8,6 @@
 
 #include "ColorerModule.hpp"
 
-using namespace colorerModule;
+using namespace colorer;
 
 SC_MODULE_REGISTER(ColorerModule)->Agent<ColorerAgent>();

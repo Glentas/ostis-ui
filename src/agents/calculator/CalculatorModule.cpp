@@ -8,6 +8,6 @@
 
 #include "CalculatorModule.hpp"
 
-using namespace calculatorModule;
+using namespace calculator;
 
 SC_MODULE_REGISTER(CalculatorModule)->Agent<CalculatorAgent>();
