@@ -18,6 +18,8 @@ repo/
 .build/
 build/
 .venv/
+ex_dashboard.scs
+ex_shop.scs
 
 # Apple crap
 # General

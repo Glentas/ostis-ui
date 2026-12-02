@@ -93,17 +93,22 @@ public:
       "nrel_ui_contains",
       "nrel_ui_input_target",
       "nrel_ui_output_target"};
+
   static inline std::unordered_map<UIComponentType, std::string_view> const HTMLTemplateByUIComponentType = {
       {UIComponentType::Image,
-       "<img id=\"{}\" style=\"position: absolute; box-sizing: border-box; display: block; object-fit: contain;\n{}\" "
+       "<img id=\"{}\" draggable=\"false\" style=\"position: absolute; box-sizing: border-box; display: block; "
+       "object-fit: contain; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none;\n{}\" "
        "src=\"{}\" alt=\"\">"},
       {UIComponentType::Sound,
-       "<audio id=\"{}\" style=\"position: absolute; box-sizing: border-box; display: block;\n{}\" src=\"{}\" "
-       "controls></audio>"},
+       "<audio id=\"{}\" preload=\"metadata\" style=\"position: absolute; box-sizing: border-box; display: block; "
+       "color-scheme: light dark;\n{}\" src=\"{}\" controls></audio>"},
       {UIComponentType::Text,
-       "<p id=\"{}\" style=\"position: absolute; box-sizing: border-box; font-family: monospace; word-break: "
-       "break-all; overflow-y: auto; overscroll-behavior: contain;\n{}\">{}</p>"},
-      {UIComponentType::Divider, "<hr id=\"{}\" style=\"position: absolute; box-sizing: border-box;\n{}\">"},
+       "<p id=\"{}\" style=\"position: absolute; box-sizing: border-box; font-family: monospace; line-height: 1.35; "
+       "word-break: break-all; white-space: pre-wrap; overflow-y: auto; overscroll-behavior: contain; "
+       "scrollbar-gutter: stable; scrollbar-width: thin; color-scheme: light dark; user-select: text; "
+       "text-wrap: pretty;\n{}\">{}</p>"},
+      {UIComponentType::Divider,
+       "<hr id=\"{}\" style=\"position: absolute; box-sizing: border-box; pointer-events: none;\n{}\">"},
       {UIComponentType::Spacer, "<div id=\"{}\" style=\"position: absolute; box-sizing: border-box;\n{}\">{}</div>"},
       {UIComponentType::Menu,
        "<nav id=\"{}\" style=\"position: absolute; box-sizing: border-box; user-select: none;\n{}\">{}</nav>"},
@@ -113,31 +118,36 @@ public:
       {UIComponentType::List, "<ul id=\"{}\" style=\"position: absolute; box-sizing: border-box;\n{}\">{}</ul>"},
       {UIComponentType::Scroll,
        "<div id=\"{}\" style=\"position: absolute; box-sizing: border-box; overflow-y: auto; overflow-x: hidden; "
-       "overscroll-behavior: contain; scrollbar-gutter: stable;\n{}\">{}</div>"},
+       "overscroll-behavior: contain; scrollbar-gutter: stable; scrollbar-width: thin; color-scheme: light "
+       "dark;\n{}\">{}</div>"},
       {UIComponentType::Window,
        "<section id=\"{}\" role=\"dialog\" style=\"position: absolute; box-sizing: border-box; isolation: "
        "isolate;\n{}\">{}</section>"},
       {UIComponentType::TextField,
        "<input id=\"{}\" type=\"text\" style=\"position: absolute; box-sizing: border-box; font: inherit; "
-       "caret-color: currentColor;\n{}\" value=\"{}\">"},
+       "caret-color: currentColor; user-select: text; color-scheme: light dark;\n{}\" value=\"{}\">"},
       {UIComponentType::TextArea,
        "<textarea id=\"{}\" style=\"position: absolute; box-sizing: border-box; font: inherit; caret-color: "
-       "currentColor; resize: none; overscroll-behavior: contain;\n{}\">{}</textarea>"},
+       "currentColor; resize: none; overscroll-behavior: contain; scrollbar-width: thin; color-scheme: light "
+       "dark; user-select: text;\n{}\">{}</textarea>"},
       {UIComponentType::Slider,
        "<input id=\"{}\" type=\"range\" style=\"position: absolute; box-sizing: border-box; accent-color: "
-       "currentColor; touch-action: manipulation; -webkit-tap-highlight-color: transparent;\n{}\" value=\"{}\">"},
+       "currentColor; touch-action: manipulation; -webkit-tap-highlight-color: transparent; color-scheme: light "
+       "dark;\n{}\" value=\"{}\">"},
       {UIComponentType::Select,
        "<select id=\"{}\" style=\"position: absolute; box-sizing: border-box; font: inherit; cursor: pointer; "
-       "touch-action: manipulation; -webkit-tap-highlight-color: transparent;\n{}\">{}</select>"},
+       "touch-action: manipulation; -webkit-tap-highlight-color: transparent; color-scheme: light "
+       "dark;\n{}\">{}</select>"},
       {UIComponentType::Button,
        "<button type=\"button\" id=\"{}\" onclick=\"if(this._t)return; this._t=1; var b=this.style.backgroundColor; "
        "this.style.backgroundColor='#94d6f9'; setTimeout(()=> (this.style.backgroundColor=b, this._t=0), 100)\" "
        "style=\"position: absolute; box-sizing: border-box; font: inherit; cursor: pointer; user-select: none; "
-       "touch-action: manipulation; -webkit-tap-highlight-color: transparent;\n{}\">{}</button>"},
+       "touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; "
+       "overflow-wrap: anywhere; text-wrap: balance; color-scheme: light dark;\n{}\">{}</button>"},
       {UIComponentType::MenuItem,
        "<li id=\"{}\" role=\"menuitem\" style=\"position: absolute; box-sizing: border-box; list-style: none; "
        "cursor: pointer; user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: "
-       "transparent;\n{}\">{}</li>"}};
+       "transparent; -webkit-touch-callout: none; overflow-wrap: anywhere; text-wrap: balance;\n{}\">{}</li>"}};
 
   static inline std::unordered_map<UIParamType, std::string_view> const HTMLTemplateByUIParamType = {
       {UIParamType::X, R"(left: {};)"},

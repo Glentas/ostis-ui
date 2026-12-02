@@ -4,22 +4,56 @@
  * COPYING.MIT or copy at http://opensource.org/licenses/MIT)
  */
 
+#include <chrono>
+#include <cstddef>
 #include <filesystem>
-
-#include <sc-memory/test/sc_test.hpp>
 #include <fstream>
-#include <sc-builder/scs_loader.hpp>
 
 #include <sc-memory/sc_agent.hpp>
+#include <sc-memory/test/sc_test.hpp>
 #include <sc-memory/utils/sc_logger.hpp>
 #include <sc-agents-common/utils/IteratorUtils.hpp>
+#include <sc-builder/scs_loader.hpp>
 
 #include "IFTranslatorAgent.hpp"
 #include "IFTranslatorKeynodes.hpp"
+#include <string>
 
 namespace fs = std::filesystem;
 
 using namespace iftranslator;
+
+namespace
+{
+class Timer
+{
+  using Time = std::chrono::steady_clock::time_point;
+  using SteadyClock = std::chrono::steady_clock;
+
+public:
+  Timer()
+    : start(SteadyClock::now())
+  {
+  }
+
+  ~Timer() {}
+
+  Timer(Timer const &) = delete;
+  Timer & operator=(Timer const &) = delete;
+  Timer(Timer &&) = delete;
+  Timer & operator=(Timer &&) = delete;
+
+  size_t elapsed() const noexcept
+  {
+    return std::chrono::duration_cast<std::chrono::milliseconds>(SteadyClock::now() - start).count();
+  }
+
+private:
+  Time start;
+  static constexpr inline std::string class_name = "Timer";
+};
+
+}  // namespace
 
 namespace htmlTranslatorAgentTest
 {
@@ -44,6 +78,8 @@ void loadKB(ScAgentContext & context, ScsLoader & loader, fs::path const & kbPat
 
 void TestHTMLTranslatorAgent(ScAgentContext & context, fs::path const & path)
 {
+  Timer t;
+
   context.SubscribeAgent<IFTranslatorAgent>();
 
   // Call the agent, get and validate result
@@ -72,6 +108,7 @@ void TestHTMLTranslatorAgent(ScAgentContext & context, fs::path const & path)
   }
 
   context.UnsubscribeAgent<IFTranslatorAgent>();
+  SC_LOG(utils::ScLogLevel::Warning, "Generation took n=" + std::to_string(t.elapsed()) + "ms");
 }
 
 TEST_F(HTMLTranslatorAgentTest, TranslateUi)
@@ -85,7 +122,9 @@ TEST_F(HTMLTranslatorAgentTest, TranslateUi)
     if (fs::is_regular_file(entry.path()) && entry.path().extension() == ".scs")
     {
       SC_LOG(utils::ScLogLevel::Info, std::format("Found test entry: {}", entry.path().generic_string()));
+      Timer t;
       loader.loadScsFile(*m_ctx, entry.path());
+      SC_LOG(utils::ScLogLevel::Warning, "Loading took n=" + std::to_string(t.elapsed()) + "ms");
       TestHTMLTranslatorAgent(*m_ctx, entry.path());
     }
   }

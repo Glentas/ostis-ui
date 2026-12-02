@@ -1,24 +1,24 @@
 // relations
 nrel_inclusion
-<- sc_node_norole_relation;;
+<- sc_node_non_role_relation;;
 
 nrel_ui_contains
-<- sc_node_norole_relation;;
+<- sc_node_non_role_relation;;
 
 nrel_ui_input_target
-<- sc_node_norole_relation;;
+<- sc_node_non_role_relation;;
 
 nrel_ui_output_target
-<- sc_node_norole_relation;;
+<- sc_node_non_role_relation;;
 
 nrel_ui_has_component
-<- sc_node_norole_relation;;
+<- sc_node_non_role_relation;;
 
 nrel_ui_id
-<- sc_node_norole_relation;;
+<- sc_node_non_role_relation;;
 
 nrel_ui_value
-<- sc_node_norole_relation;;
+<- sc_node_non_role_relation;;
 
 // types
 concept_ui_interface

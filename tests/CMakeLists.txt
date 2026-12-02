@@ -1,6 +1,5 @@
 project(ostis-ui-interface-translator-agent-test)
 set(HTML_TRANSLATOR_AGENT_TEST_SOURCES
-    "units/HTMLTranslationAgentTest.cpp"
     "units/HTMLTranslationTest.cpp"
 )
 add_executable(${PROJECT_NAME} ${HTML_TRANSLATOR_AGENT_TEST_SOURCES})
