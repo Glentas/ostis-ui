@@ -20,7 +20,8 @@ class HTMLTranslator
 public:
   static std::string GenerateHTML(
       std::unordered_map<UILinkType, std::vector<UILink>> && resolvedUILinks,
-      std::vector<UIComponent> && resolvedUIComponents);
+      std::vector<UIComponent> && resolvedUIComponents,
+      std::string && name);
 
 private:
   static std::unordered_map<std::string, std::vector<std::string>> BuildInterfaceAbstractTree(
@@ -43,7 +44,8 @@ private:
   static std::string BuildHTML(
       std::unordered_map<std::string, std::vector<std::string>> && interfaceAbstractTree,
       std::vector<UIComponent> && uiComponents,
-      std::unordered_map<UILinkType, std::vector<UILink>> && uiLinks);
+      std::unordered_map<UILinkType, std::vector<UILink>> && uiLinks,
+      std::string && name);
 
 private:
   constexpr inline static std::string_view className = "HTMLTranslator";

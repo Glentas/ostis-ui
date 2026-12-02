@@ -45,7 +45,8 @@ std::optional<ScAddr> IFTranslator::TranslateSCToHTML(ScAgentContext & context, 
     auto resolvedUILinks = ResolveUILinks(context, uiLinks, mappedUIComponents);
     auto resolvedUIComponents = ResolveUIComponents(std::move(mappedUIComponents));
 
-    auto html = HTMLTranslator::GenerateHTML(std::move(resolvedUILinks), std::move(resolvedUIComponents));
+    auto html = HTMLTranslator::GenerateHTML(
+        std::move(resolvedUILinks), std::move(resolvedUIComponents), GetUIName(context, interfaceNode));
     context.SetLinkContent(answerHTMLLink, html);
   }
   catch (std::exception const & e)
@@ -64,6 +65,66 @@ std::optional<ScAddr> IFTranslator::TranslateSCToHTML(ScAgentContext & context, 
     return std::nullopt;
   }
   return answerHTMLLink;
+}
+
+std::string IFTranslator::GetUIName(ScAgentContext & context, ScAddr const & interfaceNode)
+{
+  std::string name;
+
+  try
+  {
+    ScTemplate nodeTemplate;
+    constexpr auto nodeAlias = "_node";
+    nodeTemplate.Triple(nodeAlias, ScType::VarPermPosArc, interfaceNode);
+    ScAddrUnorderedSet nodes;
+    // collect component nodes
+    context.SearchByTemplate(
+        nodeTemplate,
+        [&](ScTemplateSearchResultItem const & item)
+        {
+          ScAddr node;
+          item.Get(nodeAlias, node);
+          nodes.insert(std::move(node));
+        });
+    ScAddr nameNode;
+    for (auto const & node : nodes)
+    {
+      bool isFound = false;
+      ScTemplate nameNodeTemplate;
+      nameNodeTemplate.Triple(IFTranslatorKeynodes::concept_ui_name, ScType::VarPermPosArc, node);
+      context.SearchByTemplate(
+          nameNodeTemplate,
+          [&](ScTemplateSearchResultItem const & item)
+          {
+            isFound = true;
+          });
+      if (isFound)
+      {
+        nameNode = node;
+        break;
+      }
+    }
+
+    ScTemplate nameTemplate;
+    constexpr auto nameAlias = "_name";
+    nameTemplate.Quintuple(
+        nameNode, ScType::VarCommonArc, nameAlias, ScType::VarPermPosArc, IFTranslatorKeynodes::nrel_ui_value);
+    context.SearchByTemplate(
+        nameTemplate,
+        [&](ScTemplateSearchResultItem const & item)
+        {
+          ScAddr nameLink;
+          item.Get(nameAlias, nameLink);
+          context.GetLinkContent(nameLink, name);
+        });
+  }
+  catch (std::exception const & e)
+  {
+    auto const message = std::format("{}: search by template failed: {}.", className, e.what());
+    SC_LOG_ERROR(message);
+  }
+
+  return name;
 }
 
 ScAddrUnorderedSet IFTranslator::GetUIComponents(ScAgentContext & context, ScAddr const & interfaceNode)

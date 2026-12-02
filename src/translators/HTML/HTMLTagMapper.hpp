@@ -94,34 +94,50 @@ public:
       "nrel_ui_input_target",
       "nrel_ui_output_target"};
   static inline std::unordered_map<UIComponentType, std::string_view> const HTMLTemplateByUIComponentType = {
-      {UIComponentType::Image, "<img id=\"{}\"style=\"position: absolute;\n{}\" src=\"{}\" alt=\"\">"},
-      {UIComponentType::Sound, "<audio id=\"{}\" style=\"position: absolute;\n{}\" src=\"{}\" controls></audio>"},
+      {UIComponentType::Image,
+       "<img id=\"{}\" style=\"position: absolute; box-sizing: border-box; display: block; object-fit: contain;\n{}\" "
+       "src=\"{}\" alt=\"\">"},
+      {UIComponentType::Sound,
+       "<audio id=\"{}\" style=\"position: absolute; box-sizing: border-box; display: block;\n{}\" src=\"{}\" "
+       "controls></audio>"},
       {UIComponentType::Text,
-       "<p id=\"{}\" style=\"position: absolute; font-family: monospace; word-break: break-all; overflow-y: "
-       "auto;\n{}\">{}</p>"},
-      {UIComponentType::Divider, "<hr id=\"{}\" style=\"position: absolute;\n{}\">"},
-      {UIComponentType::Spacer, "<div id=\"{}\" style=\"position: absolute;\n{}\">{}</div>"},
-      {UIComponentType::Menu, "<nav id=\"{}\" style=\"position: absolute;\n{}\">{}</nav>"},
-      {UIComponentType::MenuBar, "<div id=\"{}\" role=\"menubar\" style=\"position: absolute;\n{}\">{}</div>"},
-      {UIComponentType::List, "<ul id=\"{}\" style=\"position: absolute;\n{}\">{}</ul>"},
+       "<p id=\"{}\" style=\"position: absolute; box-sizing: border-box; font-family: monospace; word-break: "
+       "break-all; overflow-y: auto; overscroll-behavior: contain;\n{}\">{}</p>"},
+      {UIComponentType::Divider, "<hr id=\"{}\" style=\"position: absolute; box-sizing: border-box;\n{}\">"},
+      {UIComponentType::Spacer, "<div id=\"{}\" style=\"position: absolute; box-sizing: border-box;\n{}\">{}</div>"},
+      {UIComponentType::Menu,
+       "<nav id=\"{}\" style=\"position: absolute; box-sizing: border-box; user-select: none;\n{}\">{}</nav>"},
+      {UIComponentType::MenuBar,
+       "<div id=\"{}\" role=\"menubar\" style=\"position: absolute; box-sizing: border-box; user-select: "
+       "none;\n{}\">{}</div>"},
+      {UIComponentType::List, "<ul id=\"{}\" style=\"position: absolute; box-sizing: border-box;\n{}\">{}</ul>"},
       {UIComponentType::Scroll,
-       "<div id=\"{}\" style=\"position: absolute; overflow-y: auto; overflow-x: hidden; box-sizing: "
-       "border-box;\n{}\">{}</div>"},
-      {UIComponentType::Window, "<section id=\"{}\" role=\"dialog\" style=\"position: absolute;\n{}\">{}</section>"},
+       "<div id=\"{}\" style=\"position: absolute; box-sizing: border-box; overflow-y: auto; overflow-x: hidden; "
+       "overscroll-behavior: contain; scrollbar-gutter: stable;\n{}\">{}</div>"},
+      {UIComponentType::Window,
+       "<section id=\"{}\" role=\"dialog\" style=\"position: absolute; box-sizing: border-box; isolation: "
+       "isolate;\n{}\">{}</section>"},
       {UIComponentType::TextField,
-       "<input id=\"{}\" type=\"text\" style=\"position: absolute; box-sizing: border-box;\n{}\" value=\"{}\">"},
+       "<input id=\"{}\" type=\"text\" style=\"position: absolute; box-sizing: border-box; font: inherit; "
+       "caret-color: currentColor;\n{}\" value=\"{}\">"},
       {UIComponentType::TextArea,
-       "<textarea id=\"{}\" style=\"position: absolute; box-sizing: border-box;\n{}\">{}</textarea>"},
+       "<textarea id=\"{}\" style=\"position: absolute; box-sizing: border-box; font: inherit; caret-color: "
+       "currentColor; resize: none; overscroll-behavior: contain;\n{}\">{}</textarea>"},
       {UIComponentType::Slider,
-       "<input id=\"{}\" type=\"range\" style=\"position: absolute; box-sizing: border-box;\n{}\" value=\"{}\">"},
+       "<input id=\"{}\" type=\"range\" style=\"position: absolute; box-sizing: border-box; accent-color: "
+       "currentColor; touch-action: manipulation; -webkit-tap-highlight-color: transparent;\n{}\" value=\"{}\">"},
       {UIComponentType::Select,
-       "<select id=\"{}\" style=\"position: absolute; cursor: pointer; box-sizing: border-box;\n{}\">{}</select>"},
+       "<select id=\"{}\" style=\"position: absolute; box-sizing: border-box; font: inherit; cursor: pointer; "
+       "touch-action: manipulation; -webkit-tap-highlight-color: transparent;\n{}\">{}</select>"},
       {UIComponentType::Button,
        "<button type=\"button\" id=\"{}\" onclick=\"if(this._t)return; this._t=1; var b=this.style.backgroundColor; "
        "this.style.backgroundColor='#94d6f9'; setTimeout(()=> (this.style.backgroundColor=b, this._t=0), 100)\" "
-       "style=\"position: absolute; cursor: pointer;\n{}\">{}</button>"},
+       "style=\"position: absolute; box-sizing: border-box; font: inherit; cursor: pointer; user-select: none; "
+       "touch-action: manipulation; -webkit-tap-highlight-color: transparent;\n{}\">{}</button>"},
       {UIComponentType::MenuItem,
-       "<li id=\"{}\" role=\"menuitem\" style=\"position: absolute; list-style: none;\n{}\">{}</li>"}};
+       "<li id=\"{}\" role=\"menuitem\" style=\"position: absolute; box-sizing: border-box; list-style: none; "
+       "cursor: pointer; user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: "
+       "transparent;\n{}\">{}</li>"}};
 
   static inline std::unordered_map<UIParamType, std::string_view> const HTMLTemplateByUIParamType = {
       {UIParamType::X, R"(left: {};)"},
@@ -153,7 +169,7 @@ public:
       //   {"width", "concept_ui_width"},
       //   {"height", "concept_ui_height"},
       {"z-index", "concept_ui_order"},
-      {"visibility", "concept_ui_visible"},
+      //   {"visibility", "concept_ui_visible"},
       {"opacity", "concept_ui_opacity"},
       {"background-color", "concept_ui_background_color"},
       {"color", "concept_ui_color"},
@@ -437,11 +453,7 @@ if (!trigger) return;
 })();
 </script>)";
 
-    std::string imports = "ScClient, ScType, ScConstruction";
-
-    imports += ", ScLinkContent, ScLinkContentType";
-
-    imports += ", ScHelper";
+    std::string imports = "ScClient, ScType, ScConstruction, ScLinkContent, ScLinkContentType, ScHelper";
 
     std::string agentScript = R"(<script type="module">
 const { )" + imports + R"( } = sc;
@@ -542,7 +554,7 @@ document.addEventListener(')"
     return triggerScript + "\n" + agentScript;
   }
 
-  static inline std::string GetFullHTML(std::string const & bodyContent)
+  static inline std::string GetFullHTML(std::string const & bodyContent, std::string const & name)
   {
     std::string script = R"(
 var E = {
@@ -1762,7 +1774,8 @@ globalThis.sc = V;)";
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport"/>
-  <title>Test interface</title>
+  <title>)"
+        + name + R"(</title>
   <style>
     body * { resize: none; }
   </style>

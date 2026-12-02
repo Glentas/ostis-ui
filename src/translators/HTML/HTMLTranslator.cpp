@@ -24,10 +24,12 @@ namespace htmltranslator
 
 std::string HTMLTranslator::GenerateHTML(
     std::unordered_map<UILinkType, std::vector<UILink>> && resolvedUILinks,
-    std::vector<UIComponent> && resolvedUIComponents)
+    std::vector<UIComponent> && resolvedUIComponents,
+    std::string && name)
 {
   auto interfaceAbstractTree = BuildInterfaceAbstractTree(resolvedUILinks, resolvedUIComponents);
-  auto html = BuildHTML(std::move(interfaceAbstractTree), std::move(resolvedUIComponents), std::move(resolvedUILinks));
+  auto html = BuildHTML(
+      std::move(interfaceAbstractTree), std::move(resolvedUIComponents), std::move(resolvedUILinks), std::move(name));
   return html;
 }
 
@@ -269,7 +271,8 @@ std::string HTMLTranslator::GenerateHTMLComponent(
 std::string HTMLTranslator::BuildHTML(
     std::unordered_map<std::string, std::vector<std::string>> && interfaceAbstractTree,
     std::vector<UIComponent> && uiComponents,
-    std::unordered_map<UILinkType, std::vector<UILink>> && uiLinks)
+    std::unordered_map<UILinkType, std::vector<UILink>> && uiLinks,
+    std::string && name)
 {
   std::string result;
   std::unordered_set<std::string> rootComponents;
@@ -363,6 +366,6 @@ std::string HTMLTranslator::BuildHTML(
   }
   result += listener;
 
-  return HTMLTagMapper::GetFullHTML(result);
+  return HTMLTagMapper::GetFullHTML(result, name);
 }
 }  // namespace htmltranslator

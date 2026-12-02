@@ -7,6 +7,7 @@
 #pragma once
 
 #include <optional>
+#include <string>
 #include <string_view>
 #include <vector>
 
@@ -24,6 +25,7 @@ public:
   static std::optional<ScAddr> TranslateSCToHTML(ScAgentContext & context, ScAddr const & interfaceNode);
 
 private:
+  static std::string GetUIName(ScAgentContext & context, ScAddr const & interfaceNode);
   static ScAddrUnorderedSet GetUIComponents(ScAgentContext & context, ScAddr const & interfaceNode);
   static std::unordered_map<htmltranslator::UILinkType, std::vector<std::pair<ScAddr, ScAddr>>> GetUILinks(
       ScAgentContext & context,
